@@ -1,0 +1,6 @@
+[
+    "src/gen/dummy.project1.AuditLog.hdbtable",
+    "src/gen/dummy.project1.Customers.hdbtable",
+    "src/gen/dummy.project1.Orders.hdbtable",
+    "src/gen/dummy.project1.Products.hdbtable"
+]

@@ -1,0 +1,47 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+
+    <MultiInput
+        id="issueTypeMultiInput"
+        width="100%"
+        editable="{= !${IsActiveEntity}}"
+        enableMultiLineMode="true"
+        class="fullWidthMultiInput"
+        core:require="{ handler: 'customer/ext/fragment/MultiInput' }"
+        showValueHelp="true"
+        valueHelpOnly="true"
+        valueHelpRequest="handler.onValueHelpRequest"
+        tokenUpdate="handler.onTokenUpdate"
+        modelContextChange="handler.onModelContextChange">
+
+        <customData>
+            <core:CustomData
+                key="restored"
+                value="false"
+                writeToDom="false"/>
+        </customData>
+
+        <dependents>
+            <SelectDialog
+                id="issueTypeDialog"
+                title="Select Multi Types"
+                multiSelect="true"
+                items="{
+                    path: '/multiInput',
+                    templateShareable: true
+                }"
+                confirm="handler.onValueHelpConfirm"
+                search="handler.onValueHelpSearch">
+
+                <StandardListItem
+                    id="_IDGenStandardListItem"
+                    title="{name}"
+                    description="{Code}" />
+
+            </SelectDialog>
+        </dependents>
+
+    </MultiInput>
+
+</core:FragmentDefinition>

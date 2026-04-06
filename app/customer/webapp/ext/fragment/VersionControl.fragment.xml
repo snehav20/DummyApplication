@@ -1,0 +1,35 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+
+    <FlexBox
+        id="_IDGenFlexBox"
+        core:require="{ handler: 'customer/ext/fragment/VersionControl'}"
+        alignItems="Center"
+        justifyContent="Center"
+        class="sapUiMediumMarginTop sapUiMediumMarginBottom">
+
+        <Label
+            id="_IDGenLabel"
+            text="Version"
+            design="Bold"
+            class="sapUiSmallMarginEnd" />
+
+        <ComboBox
+            id="versionSelect"
+            width="200px"
+            placeholder="Select Version"
+            selectionChange="handler.onVersionChange"
+            loadItems="handler.onLoadItems" />
+
+        <Button
+            id="_IDGenDeleteBtn"
+            icon="sap-icon://delete"
+            type="Transparent"
+            tooltip="Delete selected version"
+            press="handler.onDeleteVersion"
+            class="sapUiTinyMarginBegin" />
+
+    </FlexBox>
+
+</core:FragmentDefinition>

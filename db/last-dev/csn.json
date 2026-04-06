@@ -1,0 +1,195 @@
+{
+  "namespace": "dummy.project1",
+  "definitions": {
+    "dummy.project1.Customers": {
+      "kind": "entity",
+      "@cds.persistence.journal": true,
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 36,
+          "@cds.persistence.name": "ID"
+        },
+        "createdAt": {
+          "type": "cds.Timestamp",
+          "@cds.persistence.name": "CREATEDAT"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255,
+          "@cds.persistence.name": "CREATEDBY"
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp",
+          "@cds.persistence.name": "MODIFIEDAT"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255,
+          "@cds.persistence.name": "MODIFIEDBY"
+        },
+        "customerNumber": {
+          "type": "cds.String",
+          "length": 20,
+          "@cds.persistence.name": "CUSTOMERNUMBER"
+        },
+        "customerName": {
+          "type": "cds.String",
+          "length": 100,
+          "@cds.persistence.name": "CUSTOMERNAME"
+        },
+        "email": {
+          "type": "cds.String",
+          "length": 100,
+          "@cds.persistence.name": "EMAIL"
+        },
+        "phone": {
+          "type": "cds.String",
+          "length": 20,
+          "@cds.persistence.name": "PHONE"
+        },
+        "version": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 1
+          },
+          "@cds.persistence.name": "VERSION"
+        }
+      },
+      "@cds.persistence.name": "DUMMY_PROJECT1_CUSTOMERS"
+    },
+    "dummy.project1.Products": {
+      "kind": "entity",
+      "@cds.persistence.journal": true,
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 36,
+          "@cds.persistence.name": "ID"
+        },
+        "createdAt": {
+          "type": "cds.Timestamp",
+          "@cds.persistence.name": "CREATEDAT"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255,
+          "@cds.persistence.name": "CREATEDBY"
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp",
+          "@cds.persistence.name": "MODIFIEDAT"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255,
+          "@cds.persistence.name": "MODIFIEDBY"
+        },
+        "productNumber": {
+          "type": "cds.String",
+          "length": 20,
+          "@cds.persistence.name": "PRODUCTNUMBER"
+        },
+        "customer_ID": {
+          "type": "cds.String",
+          "length": 36,
+          "@odata.foreignKey4": "customer",
+          "@cds.persistence.name": "CUSTOMER_ID"
+        },
+        "category": {
+          "type": "cds.String",
+          "length": 50,
+          "@cds.persistence.name": "CATEGORY"
+        },
+        "multiInput": {
+          "type": "cds.String",
+          "length": 500,
+          "@cds.persistence.name": "MULTIINPUT"
+        },
+        "price": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2,
+          "@cds.persistence.name": "PRICE"
+        },
+        "productName": {
+          "type": "cds.String",
+          "length": 100,
+          "@cds.persistence.name": "PRODUCTNAME"
+        },
+        "MultiType_Code": {
+          "type": "cds.String",
+          "length": 5000,
+          "@odata.foreignKey4": "MultiType",
+          "@cds.persistence.name": "MULTITYPE_CODE"
+        }
+      },
+      "@cds.persistence.name": "DUMMY_PROJECT1_PRODUCTS"
+    },
+    "dummy.project1.Orders": {
+      "kind": "entity",
+      "@cds.persistence.journal": true,
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 36,
+          "@cds.persistence.name": "ID"
+        },
+        "createdAt": {
+          "type": "cds.Timestamp",
+          "@cds.persistence.name": "CREATEDAT"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255,
+          "@cds.persistence.name": "CREATEDBY"
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp",
+          "@cds.persistence.name": "MODIFIEDAT"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255,
+          "@cds.persistence.name": "MODIFIEDBY"
+        },
+        "orderNumber": {
+          "type": "cds.String",
+          "length": 20,
+          "@cds.persistence.name": "ORDERNUMBER"
+        },
+        "customer_ID": {
+          "type": "cds.String",
+          "length": 36,
+          "@odata.foreignKey4": "customer",
+          "@cds.persistence.name": "CUSTOMER_ID"
+        },
+        "orderDate": {
+          "type": "cds.Date",
+          "@cds.persistence.name": "ORDERDATE"
+        },
+        "quantity": {
+          "type": "cds.Integer",
+          "@cds.persistence.name": "QUANTITY"
+        },
+        "totalAmount": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2,
+          "@cds.persistence.name": "TOTALAMOUNT"
+        }
+      },
+      "@cds.persistence.name": "DUMMY_PROJECT1_ORDERS"
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v6.7.3",
+    "flavor": "inferred",
+    "minified": true,
+    "build": "CDS Build v9.7.1"
+  },
+  "$version": "2.0"
+}

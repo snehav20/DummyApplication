@@ -1,0 +1,8 @@
+== version=1
+COLUMN TABLE dummy_project1_NumberSeries (
+  seriesID NVARCHAR(20) NOT NULL,
+  lastNumber INTEGER,
+  prefix NVARCHAR(10),
+  padding INTEGER,
+  PRIMARY KEY(seriesID)
+)

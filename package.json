@@ -1,0 +1,80 @@
+{
+  "name": "SampleApplication",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9",
+    "@sap/hana-client": "^2.27.24",
+    "@sap/xssec": "^4.12.2",
+    "cds-numberrange-plugin": "^1.0.1",
+    "express": "^4",
+    "hdb": "^2.27.1"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0",
+    "mbt": "^1.2.29",
+    "rimraf": "^5.0.5"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-customer": "cds watch --open customer/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy SampleApplication --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "db": "hana",
+      "[hybrid]": {
+        "db": "hana"
+      }
+    },
+    "cds-numberrange-plugin": {
+      "ranges": [
+        {
+          "name": "CUSTOMERID",
+          "start": 1,
+          "increment": 1,
+          "additionalProperties": {
+            "padCount": 4,
+            "padValue": "0",
+            "prefix": "CUST-"
+          }
+        },
+        {
+          "name": "PRODUCTID",
+          "start": 1,
+          "increment": 1,
+          "additionalProperties": {
+            "padCount": 4,
+            "padValue": "0",
+            "prefix": "PROD-"
+          }
+        },
+        {
+          "name": "ORDERID",
+          "start": 1,
+          "increment": 1,
+          "additionalProperties": {
+            "padCount": 4,
+            "padValue": "0",
+            "prefix": "ORD-"
+          }
+        }
+      ]
+    },
+    "sql": {
+      "native_hana_associations": false
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/customer"
+  ]
+}

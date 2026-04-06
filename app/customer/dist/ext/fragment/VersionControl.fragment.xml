@@ -1,0 +1,30 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+
+    <VBox
+        id="_IDGenVBox"
+        core:require="{ handler: 'customer/ext/fragment/VersionControl'}"
+        alignItems="Center"
+        class="sapUiMediumMarginTop sapUiMediumMarginBottom">
+
+        <HBox id="_IDGenHBox" alignItems="Center">
+
+            <Label
+                id="_IDGenLabel"
+                text="Version"
+                design="Bold"
+                class="sapUiSmallMarginEnd" />
+
+            <Select
+                id="versionSelect"
+                autoAdjustWidth="true"
+                forceSelection="false"
+                selectedKey="latest"
+                change="handler.onVersionChange" />
+
+        </HBox>
+
+    </VBox>
+
+</core:FragmentDefinition>

@@ -1,0 +1,13 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Input
+        id="rangeInput"
+        width="200px"
+        showValueHelp="true"
+        valueHelpIconSrc="sap-icon://value-help"
+        core:require="{ handler: 'customer/ext/fragment/Range'}"
+        valueHelpRequest="handler.onValueHelp"/>
+
+</core:FragmentDefinition>
